@@ -12,7 +12,7 @@
  * 
  * Logging:
  * - Default log level is INFO (shows important operations)
- * - For detailed logs, run with: LOG_LEVEL=3 npx adb-mcp
+ * - For detailed logs, run with: LOG_LEVEL=3 npx android-adb-mcp-server
  * - Log levels: 0=ERROR, 1=WARN, 2=INFO, 3=DEBUG
  */
 
@@ -342,7 +342,7 @@ function splitCommandArguments(value: string): string[] {
 // Create an MCP server
 const server = new McpServer({
   name: "ADB MCP Server",
-  version: "0.1.0",
+  version: "1.0.0",
   namespace: "adb"
 });
 

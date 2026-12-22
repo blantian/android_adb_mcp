@@ -1,5 +1,8 @@
 # ADB MCP Server
-[![smithery badge](https://smithery.ai/badge/@srmorete/adb-mcp)](https://smithery.ai/server/@srmorete/adb-mcp)
+
+Based on [srmorete/adb-mcp](https://github.com/srmorete/adb-mcp) under the MIT license.
+
+<!-- mcp-name: io.github.blantian/android-adb-mcp -->
 
 An MCP (Model Context Protocol) server for interacting with Android devices through ADB. This TypeScript-based tool provides a bridge between AI models and Android device functionality.
 
@@ -14,26 +17,26 @@ An MCP (Model Context Protocol) server for interacting with Android devices thro
 
 ## Prerequisites
 
-- Node.js (v16 or higher recommended, tested with Node.js v16, v18, and v20)
+- Node.js 22 or 24 recommended
 - ADB (Android Debug Bridge) installed and in your PATH
 - An Android device or emulator connected via USB or network with USB debugging enabled
 - Permission to access the device (accepted debugging authorization on device)
 
 ## Installation
 
-### Installing via Smithery
-
-To install ADB Android Device Server for Claude Desktop automatically via [Smithery](https://smithery.ai/server/@srmorete/adb-mcp):
+### npm
 
 ```bash
-npx -y @smithery/cli install @srmorete/adb-mcp --client claude
+npx -y android-adb-mcp-server@1.0.0
 ```
+
+Only connect trusted clients. This server can execute shell commands and transfer files on authorized devices.
 
 ### Manual Installation
 ```bash
 # Clone the repository
-git clone https://github.com/srmorete/adb-mcp.git
-cd adb-mcp
+git clone https://github.com/blantian/android_adb_mcp.git
+cd android_adb_mcp
 
 # Install dependencies
 npm install
@@ -42,7 +45,7 @@ npm install
 npm run build
 
 # Run the server
-npx adb-mcp
+npm start
 ```
 
 ## Configuration
@@ -53,7 +56,7 @@ The server uses default ADB paths. For custom ADB location:
 
 ```bash
 export ADB_PATH=/path/to/adb
-npx adb-mcp
+npx -y android-adb-mcp-server@1.0.0
 ```
 
 ### MCP Configuration
@@ -65,7 +68,7 @@ Add the ADB MCP server configuration:
        "adb": {
          "command": "npx",
          "args": [
-           "adb-mcp"
+           "-y", "android-adb-mcp-server@1.0.0"
          ]
        }
      }
@@ -81,7 +84,7 @@ Add the ADB MCP server configuration:
 Start the server using:
 
 ```bash
-npx adb-mcp
+npx -y android-adb-mcp-server@1.0.0
 ```
 
 You should see:
@@ -125,11 +128,11 @@ All tools are available with the following naming convention:
 If tools aren't working:
 
 - **Server Issues:**
-  - Ensure the server is running (`npx adb-mcp`)
+  - Ensure the server is running (`npx -y android-adb-mcp-server@1.0.0`)
   - Check server output for error messages
-  - Try detailed logs: `LOG_LEVEL=3 npx adb-mcp`
+  - Try detailed logs: `LOG_LEVEL=3 npx -y android-adb-mcp-server@1.0.0`
   - Kill hanging processes:
-    - `ps aux | grep "adb-mcp" | grep -v grep`
+    - `ps aux | grep "-y", "android-adb-mcp-server@1.0.0" | grep -v grep`
     - then `kill -9 [PID]`
 
 - **Device Connection:**

@@ -1,10 +1,10 @@
 {
-  "name": "adb-mcp",
-  "version": "0.1.1",
+  "name": "android-adb-mcp-server",
+  "version": "1.0.0",
   "description": "MCP server for Android Debug Bridge (ADB) interactions in TypeScript",
   "main": "dist/index.js",
   "bin": {
-    "adb-mcp": "dist/index.js"
+    "android-adb-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",
@@ -23,19 +23,21 @@
   "author": "Martin Arellano <llano.mga@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/srmorete/adb-mcp.git"
+    "url": "git+https://github.com/blantian/android_adb_mcp.git"
   },
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.9.0",
     "zod": "^3.21.4"
   },
-  "directories": {
-    "doc": "docs"
-  },
   "devDependencies": {
     "@types/node": "^20.17.30",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.3"
-  }
+  },
+  "files": [
+    "dist/*.js",
+    "server.json",
+    "*_EXAMPLES.md"
+  ]
 }
