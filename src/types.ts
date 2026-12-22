@@ -4,81 +4,59 @@
 
 import { z } from 'zod';
 
-// RequestHandlerExtra interface for MCP SDK
-export interface RequestHandlerExtra {
-  uri: URL;
-  [key: string]: unknown;
-}
-
-/**
- * Response type for command execution
- */
-export interface CommandResponse {
-  content: Array<{ type: string; text: string }>;
-  isError?: boolean;
-  [key: string]: unknown;
-}
-
-/**
- * Resource response format
- */
-export interface ResourceResponse {
-  contents: Array<{ uri: string; text: string }>;
-  isError?: boolean;
-  [key: string]: unknown;
-}
-
-/**
- * Log levels enum
- */
-export enum LogLevel {
-  ERROR = 0,
-  WARN = 1,
-  INFO = 2,
-  DEBUG = 3
-}
+export const timeoutMs = z.number().int().min(100).max(300000).optional()
+  .describe("Total command time budget in milliseconds");
 
 // Schema definitions for tool inputs
 export const adbDevicesInputSchema = {
+  timeoutMs,
+  format: z.enum(["text", "json"]).default("text"),
   random_string: z.string().optional()
 };
 
 export const adbShellInputSchema = {
   command: z.string().describe("Shell command to execute on the device"),
-  device: z.string().optional().describe("Specific device ID (optional)")
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)")
 };
 
 export const adbInstallInputSchema = {
   apkPath: z.string().describe("Local path to the APK file"),
-  device: z.string().optional().describe("Specific device ID (optional)")
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)")
 };
 
 export const adbLogcatInputSchema = {
   filter: z.string().optional().describe("Logcat filter expression (optional)"),
-  device: z.string().optional().describe("Specific device ID (optional)"),
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)"),
   lines: z.number().optional().default(50).describe("Number of lines to return (default: 50)")
 };
 
 export const adbPullInputSchema = {
   remotePath: z.string().describe("Remote file path on the device"),
-  device: z.string().optional().describe("Specific device ID (optional)"),
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)"),
   asBase64: z.boolean().optional().default(true).describe("Return file content as base64 (default: true)")
 };
 
 export const adbPushInputSchema = {
   fileBase64: z.string().describe("Base64 encoded file content to push"),
   remotePath: z.string().describe("Remote file path on the device"),
-  device: z.string().optional().describe("Specific device ID (optional)")
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)")
 };
 
 export const dumpImageInputSchema = {
-  device: z.string().optional().describe("Specific device ID (optional)"),
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)"),
   asBase64: z.boolean().optional().default(false).describe("Return image as base64 (default: false)")
 };
 
 export const inspectUiInputSchema = {
-  device: z.string().optional().describe("Specific device ID (optional)"),
-  outputPath: z.string().optional().describe("Custom output path on device (default: /sdcard/window_dump.xml)"),
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)"),
+  outputPath: z.string().optional().describe("Optional device output path to keep. Defaults to a unique temporary path."),
   asBase64: z.boolean().optional().default(false).describe("Return XML content as base64 (default: false)")
 };
 
@@ -86,14 +64,16 @@ export const inspectUiInputSchema = {
 export const adbActivityManagerSchema = z.object({
   amCommand: z.string().describe("Activity Manager subcommand, e.g. 'start', 'broadcast', 'force-stop', etc."),
   amArgs: z.string().optional().describe("Arguments for the am subcommand, e.g. '-a android.intent.action.VIEW'"),
-  device: z.string().optional().describe("Specific device ID (optional)")
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)")
 });
 
 // Package Manager tool schema
 export const adbPackageManagerSchema = z.object({
   pmCommand: z.string().describe("Package Manager subcommand, e.g. 'list', 'install', 'uninstall', 'grant', 'revoke', etc."),
   pmArgs: z.string().optional().describe("Arguments for the pm subcommand, e.g. 'packages', 'com.example.app android.permission.CAMERA'"),
-  device: z.string().optional().describe("Specific device ID (optional)")
+  timeoutMs,
+  device: z.string().min(1).optional().describe("Specific device ID (optional)")
 });
 
 

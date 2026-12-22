@@ -94,13 +94,36 @@ You should see:
 
 Keep this terminal window open while using the ADB tools.
 
+### Batch A on dev
+
+The development checkout has 12 tools. The published 1.0.1 package has 10.
+To try this checkout, run `npm run build` and configure your client with
+`command: "node"` and the absolute path to `dist/index.js` as its sole argument.
+Set `ADB_PATH` in the **server process environment** if adb is outside PATH.
+
+- `adb_devices` keeps the text table by default. Send `{"format":"json"}` to get a list with serial, state, transport ID, model, product and connection type.
+- `adb_device_info` accepts `{"device":"TV-A"}`. It reads manufacturer, model, Android version, SDK, ABIs, physical and overridden screen size and density. Missing optional readings produce nulls or empty lists and field warnings.
+- `adb_connection` accepts `{"action":"connect","endpoint":"tv.example:5555","timeoutMs":15000}`. Actions are `connect`, `disconnect` and `reconnect`. Supply exactly one explicit TCP endpoint, including the port. IPv6 requires brackets, e.g. `[2001:db8::1]:5555`. Use the serial shown by adb for an existing connection. This tool never pairs devices, scans networks, or requests a global disconnect. A reconnect waits for the device to disappear before connecting again.
+
+Device commands require an exact `device` serial whenever the list has more than one entry, even if only one is online. An unavailable device is never replaced with a different target. The server pins the transport ID when available. With older ADB versions, very brief disconnects between checks may be undetectable. Operations on the same target block connection changes within this process. Other clients using the same ADB server are outside this lock.
+
+New tools and JSON mode return JSON in the first MCP text block. Success has `ok`, `device`, `elapsedMs`, `data` and `warnings`. Tool errors use `isError` with a JSON message containing `code`, `message`, `retryable` and `details`. Check the device list after `TARGET_CHANGED` or a timeout. Never automatically replay a command with uncertain effects.
+
+Every tool accepts `timeoutMs` between 100 and 300000. The total budget defaults to 15000 ms, or 120000 ms for install and file transfers. Text output is limited to 10 MiB. Request cancellation terminates the local ADB client, with a two-second grace period. An action already accepted by the device may still take effect.
+
+### Local checks
+
+`npm run test:offline` builds and runs the stdio contract tests with simulated ADB processes and an isolated release handshake. The original `npm test` requires a device and can change the foreground activity.
+
 ### Available Tools
 
 All tools are available with the following naming convention:
 
 #### 📱 Device Management
 
-- `adb_devices` - List connected devices
+- `adb_devices` - List connected devices in text or JSON
+- `adb_connection` - Manage one TCP connection (dev)
+- `adb_device_info` - Read system and display details (dev)
 - `adb_shell` - Execute shell commands on a device
 
 #### 📦 App Management
