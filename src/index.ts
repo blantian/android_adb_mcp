@@ -342,7 +342,7 @@ function splitCommandArguments(value: string): string[] {
 // Create an MCP server
 const server = new McpServer({
   name: "ADB MCP Server",
-  version: "1.0.0",
+  version: "1.0.1",
   namespace: "adb"
 });
 

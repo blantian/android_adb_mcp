@@ -6,6 +6,7 @@ import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 const pkg = require('../package.json')
 const server = require('../server.json')
+assert.equal(pkg.mcpName, server.name)
 assert.equal(server.version, pkg.version)
 assert.equal(server.packages[0].version, pkg.version)
 assert.equal(server.packages[0].identifier, pkg.name)

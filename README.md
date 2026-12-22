@@ -27,7 +27,7 @@ An MCP (Model Context Protocol) server for interacting with Android devices thro
 ### npm
 
 ```bash
-npx -y android-adb-mcp-server@1.0.0
+npx -y android-adb-mcp-server@1.0.1
 ```
 
 Only connect trusted clients. This server can execute shell commands and transfer files on authorized devices.
@@ -56,7 +56,7 @@ The server uses default ADB paths. For custom ADB location:
 
 ```bash
 export ADB_PATH=/path/to/adb
-npx -y android-adb-mcp-server@1.0.0
+npx -y android-adb-mcp-server@1.0.1
 ```
 
 ### MCP Configuration
@@ -68,7 +68,7 @@ Add the ADB MCP server configuration:
        "adb": {
          "command": "npx",
          "args": [
-           "-y", "android-adb-mcp-server@1.0.0"
+           "-y", "android-adb-mcp-server@1.0.1"
          ]
        }
      }
@@ -84,7 +84,7 @@ Add the ADB MCP server configuration:
 Start the server using:
 
 ```bash
-npx -y android-adb-mcp-server@1.0.0
+npx -y android-adb-mcp-server@1.0.1
 ```
 
 You should see:
@@ -128,11 +128,11 @@ All tools are available with the following naming convention:
 If tools aren't working:
 
 - **Server Issues:**
-  - Ensure the server is running (`npx -y android-adb-mcp-server@1.0.0`)
+  - Ensure the server is running (`npx -y android-adb-mcp-server@1.0.1`)
   - Check server output for error messages
-  - Try detailed logs: `LOG_LEVEL=3 npx -y android-adb-mcp-server@1.0.0`
+  - Try detailed logs: `LOG_LEVEL=3 npx -y android-adb-mcp-server@1.0.1`
   - Kill hanging processes:
-    - `ps aux | grep "-y", "android-adb-mcp-server@1.0.0" | grep -v grep`
+    - `ps aux | grep "android-adb-mcp-server" | grep -v grep`
     - then `kill -9 [PID]`
 
 - **Device Connection:**

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref_type == 'tag' && (github.event_name == 'workflow_dispatch' || github.ref_name != 'v1.0.0')
+    if: github.ref_type == 'tag' && (github.event_name == 'workflow_dispatch' || (github.ref_name != 'v1.0.0' && github.ref_name != 'v1.0.1'))
     name: Build release package
     runs-on: ubuntu-latest
     steps:
@@ -93,6 +93,7 @@ jobs:
               typeof pkg.version === "string" &&
               process.env.RELEASE_TAG === `v${pkg.version}` &&
               server.name === "io.github.blantian/android-adb-mcp" &&
+              pkg.mcpName === server.name &&
               server.version === pkg.version &&
               Array.isArray(server.packages) &&
               server.packages.length === 1 &&

@@ -1,6 +1,7 @@
 {
   "name": "android-adb-mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "mcpName": "io.github.blantian/android-adb-mcp",
   "description": "MCP server for Android Debug Bridge (ADB) interactions in TypeScript",
   "main": "dist/index.js",
   "bin": {
